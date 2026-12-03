@@ -8,7 +8,7 @@
 #
 # Environment:
 #   KEEP_IDS=1    keep real subscription/tenant GUIDs (by default every GUID is replaced with a fake one)
-#   KEEP_EMAILS=1 keep full user principal names (by default "name@domain" becomes "name")
+#   KEEP_EMAILS=1 keep full user principal names (by default "name@domain" becomes "name"; guest accounts become "guest user")
 set -euo pipefail
 
 TOP="${1:?Usage: $0 <management-group-name> | --subscription  [output-file]}"
@@ -76,7 +76,7 @@ jq --slurpfile n "$TMP/names.json" \
   "$TMP/snap.json" > "$TMP/x" && mv "$TMP/x" "$TMP/snap.json"
 
 if [[ "${KEEP_EMAILS:-0}" != "1" ]]; then
-  jq '.roleAssignments |= map(.principalName |= (if type == "string" then sub("@.*$"; "") else . end))' \
+  jq '.roleAssignments |= map(.principalName |= (if type != "string" then . elif test("#EXT#") then "guest user" else sub("@.*$"; "") end))' \
     "$TMP/snap.json" > "$TMP/x" && mv "$TMP/x" "$TMP/snap.json"
 fi
 
