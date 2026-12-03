@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildTree, allNodes, reachOf, normScope } from "../site/js/inheritance.js";
 
-const snapshot = JSON.parse(readFileSync(new URL("../site/data/snapshot.json", import.meta.url)));
+// Logic tests run against a fixed sample so they don't change when the real Azure export is replaced.
+const snapshot = JSON.parse(readFileSync(new URL("./fixtures/sample-snapshot.json", import.meta.url)));
 const { root, index, unplaced } = buildTree(snapshot);
 const byName = (name) => allNodes(root).find((n) => n.name === name);
 const roles = (n, inherited) =>
@@ -60,4 +61,13 @@ test("an assignment at tenant root '/' adds a root node above everything", () =>
   assert.equal(t.root.kind, "root");
   const kv = allNodes(t.root).find((n) => n.name === "kv-data-demo01");
   assert.ok(kv.effective.some((e) => e.assignment.principalName === "root-admin"));
+});
+
+test("the published snapshot (site/data/snapshot.json) builds a valid tree", () => {
+  const live = JSON.parse(readFileSync(new URL("../site/data/snapshot.json", import.meta.url)));
+  const t = buildTree(live);
+  const nodes = allNodes(t.root);
+  assert.ok(nodes.length > 1, "tree has more than one scope");
+  assert.ok(Array.isArray(live.roleAssignments), "roleAssignments is a list");
+  for (const n of nodes) for (const e of n.effective) assert.ok(e.assignment.roleDefinitionName, "every assignment has a role name");
 });

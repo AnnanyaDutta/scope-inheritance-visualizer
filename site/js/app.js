@@ -1,12 +1,11 @@
 import { buildTree, allNodes, pathTo, reachOf, assignmentKey, shortType, KIND_LABEL } from "./inheritance.js";
 
-// d3-hierarchy is used for subtree statistics. If the CDN is unreachable the app still works.
+// d3-hierarchy is used for subtree statistics. It loads in the background so the tree draws immediately;
+// if the CDN is slow or unreachable the app uses its own traversal instead.
 let d3 = null;
-try {
-  d3 = await import("https://cdn.jsdelivr.net/npm/d3-hierarchy@3/+esm");
-} catch {
-  console.warn("d3-hierarchy could not be loaded; falling back to built-in traversal.");
-}
+import("https://cdn.jsdelivr.net/npm/d3-hierarchy@3/+esm")
+  .then((mod) => { d3 = mod; })
+  .catch(() => console.warn("d3-hierarchy could not be loaded; falling back to built-in traversal."));
 
 const $ = (id) => document.getElementById(id);
 
