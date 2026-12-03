@@ -1,0 +1,22 @@
+# Continuous integration: runs on every push and pull request.
+# Deployment to Azure is handled by the azure-static-web-apps-*.yml workflow that Azure adds to this repo.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate snapshot data
+        run: node -e "JSON.parse(require('fs').readFileSync('site/data/snapshot.json','utf8')); console.log('snapshot.json OK')"
+      - name: Unit tests (inheritance logic)
+        run: node --test tests/

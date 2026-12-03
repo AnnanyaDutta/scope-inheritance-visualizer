@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scope Inheritance Visualizer · Azure RBAC</title>
+  <meta name="description" content="Tree view of how Azure RBAC role assignments inherit from management group down to resource.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b5cad'/><path d='M16 6v6M16 12l-7 7M16 12l7 7M9 19v6M23 19v6' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div>
+        <h1>Scope Inheritance Visualizer</h1>
+        <p class="lede">How Azure RBAC role assignments flow down from management group to subscription, resource group and resource.</p>
+      </div>
+      <div class="meta" id="meta"></div>
+    </div>
+  </header>
+
+  <div class="banner wrap" id="sample-banner" hidden>
+    Showing <strong>sample data</strong>. Run <code>scripts/export-snapshot.sh</code> in Azure Cloud Shell and replace
+    <code>site/data/snapshot.json</code> to see your own tenant.
+  </div>
+
+  <main class="wrap layout">
+    <section class="tree-panel" aria-labelledby="tree-heading">
+      <div class="toolbar">
+        <h2 id="tree-heading">Scope hierarchy</h2>
+        <div class="controls">
+          <input type="search" id="search" placeholder="Filter by scope, role or principal" aria-label="Filter">
+          <label class="switch"><input type="checkbox" id="show-inherited" checked> Show inherited roles</label>
+          <button type="button" id="expand-all">Expand all</button>
+          <button type="button" id="collapse-all">Collapse all</button>
+        </div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span class="badge direct">Role · principal</span> assigned here
+        <span class="badge inherited">Role · principal <em>↑ from parent</em></span> inherited
+      </div>
+      <div id="tree" class="tree" role="tree"></div>
+    </section>
+
+    <aside class="side">
+      <section class="card" aria-labelledby="details-heading">
+        <h2 id="details-heading">Selected scope</h2>
+        <div id="details"><p class="muted">Click any scope in the tree to see its effective role assignments.</p></div>
+      </section>
+
+      <section class="card" aria-labelledby="assign-heading">
+        <h2 id="assign-heading">All role assignments</h2>
+        <p class="muted small">Click an assignment to highlight every scope it reaches.</p>
+        <ul id="assignments" class="assign-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>Cloud Computing case study · Data is a static snapshot exported with the Azure CLI · Deny assignments and PIM are not shown.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
