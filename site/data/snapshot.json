@@ -1,132 +1,171 @@
+
 {
-  "exportedAt": "2026-12-03T10:00:00Z",
-  "sample": true,
+  "exportedAt": "2026-12-03T15:56:51Z",
+  "sample": false,
   "managementGroup": {
-    "id": "/providers/Microsoft.Management/managementGroups/00000000-0000-0000-0000-000000000001",
-    "name": "00000000-0000-0000-0000-000000000001",
-    "displayName": "Tenant Root Group",
-    "type": "Microsoft.Management/managementGroups",
     "children": [
       {
-        "id": "/providers/Microsoft.Management/managementGroups/mg-college",
-        "name": "mg-college",
-        "displayName": "mg-college",
-        "type": "Microsoft.Management/managementGroups",
         "children": [
           {
-            "id": "/providers/Microsoft.Management/managementGroups/mg-students",
-            "name": "mg-students",
-            "displayName": "mg-students",
-            "type": "Microsoft.Management/managementGroups",
-            "children": [
-              {
-                "id": "/subscriptions/00000000-0000-0000-0000-000000000002",
-                "name": "00000000-0000-0000-0000-000000000002",
-                "displayName": "Azure for Students",
-                "type": "Microsoft.Management/managementGroups/subscriptions",
-                "children": null
-              }
-            ]
-          },
-          {
-            "id": "/providers/Microsoft.Management/managementGroups/mg-staff",
-            "name": "mg-staff",
-            "displayName": "mg-staff",
-            "type": "Microsoft.Management/managementGroups",
-            "children": []
+            "children": null,
+            "displayName": "Azure for Students",
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000012",
+            "name": "00000000-0000-0000-0000-000000000012",
+            "type": "/subscriptions"
           }
-        ]
+        ],
+        "displayName": "mg-students",
+        "id": "/providers/Microsoft.Management/managementGroups/mg-students",
+        "name": "mg-students",
+        "type": "Microsoft.Management/managementGroups"
+      },
+      {
+        "children": null,
+        "displayName": "mg-staff",
+        "id": "/providers/Microsoft.Management/managementGroups/mg-staff",
+        "name": "mg-staff",
+        "type": "Microsoft.Management/managementGroups"
       }
-    ]
+    ],
+    "details": {
+      "managementGroupAncestors": null,
+      "managementGroupAncestorsChain": null,
+      "parent": {
+        "displayName": "Tenant Root Group",
+        "id": "/providers/Microsoft.Management/managementGroups/00000000-0000-0000-0000-000000000003",
+        "name": "00000000-0000-0000-0000-000000000003"
+      },
+      "path": null,
+      "updatedBy": "00000000-0000-0000-0000-000000000008",
+      "updatedTime": "2026-12-03T11:31:39.973675+00:00",
+      "version": 0
+    },
+    "displayName": "mg-college",
+    "id": "/providers/Microsoft.Management/managementGroups/mg-college",
+    "name": "mg-college",
+    "tenantId": "00000000-0000-0000-0000-000000000003",
+    "type": "Microsoft.Management/managementGroups"
   },
   "resourceGroups": [
     {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-web",
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-web",
       "name": "rg-web",
-      "location": "centralindia"
+      "location": "centralus"
     },
     {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-data",
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-data",
       "name": "rg-data",
       "location": "centralindia"
     }
   ],
   "resources": [
     {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-web/providers/Microsoft.Storage/storageAccounts/stwebdemo01",
-      "name": "stwebdemo01",
-      "type": "Microsoft.Storage/storageAccounts",
-      "location": "centralindia"
-    },
-    {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-web/providers/Microsoft.Web/staticSites/swa-scope-visualizer",
-      "name": "swa-scope-visualizer",
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-web/providers/Microsoft.Web/staticSites/scope-visualizer",
+      "name": "scope-visualizer",
       "type": "Microsoft.Web/staticSites",
       "location": "eastasia"
     },
     {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-data/providers/Microsoft.KeyVault/vaults/kv-data-demo01",
-      "name": "kv-data-demo01",
-      "type": "Microsoft.KeyVault/vaults",
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-data/providers/Microsoft.Storage/storageAccounts/scope24cs025",
+      "name": "scope24cs025",
+      "type": "Microsoft.Storage/storageAccounts",
+      "location": "centralindia"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-data/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-auditor",
+      "name": "id-auditor",
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
+      "location": "centralindia"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-data/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-staff",
+      "name": "id-staff",
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
+      "location": "centralindia"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-data/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-webteam",
+      "name": "id-webteam",
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
+      "location": "centralindia"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-data/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-backend",
+      "name": "id-backend",
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities",
       "location": "centralindia"
     }
   ],
   "roleAssignments": [
     {
-      "id": "/providers/Microsoft.Management/managementGroups/00000000-0000-0000-0000-000000000001/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000001",
-      "principalName": "platform-admin",
-      "principalType": "User",
-      "roleDefinitionName": "Owner",
-      "scope": "/providers/Microsoft.Management/managementGroups/00000000-0000-0000-0000-000000000001"
-    },
-    {
-      "id": "/providers/Microsoft.Management/managementGroups/mg-college/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000002",
-      "principalName": "auditor",
-      "principalType": "User",
+      "id": "/providers/Microsoft.Management/managementGroups/mg-college/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000011",
+      "principalName": "id-auditor",
+      "principalType": "ServicePrincipal",
       "roleDefinitionName": "Reader",
       "scope": "/providers/Microsoft.Management/managementGroups/mg-college"
     },
     {
-      "id": "/providers/Microsoft.Management/managementGroups/mg-students/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000003",
-      "principalName": "security-team",
-      "principalType": "Group",
+      "id": "/providers/Microsoft.Management/managementGroups/mg-college/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000013",
+      "principalName": "1NH24CS025",
+      "principalType": "User",
+      "roleDefinitionName": "Owner",
+      "scope": "/providers/Microsoft.Management/managementGroups/mg-college"
+    },
+    {
+      "id": "/providers/Microsoft.Management/managementGroups/mg-staff/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000002",
+      "principalName": "1NH24CS025",
+      "principalType": "User",
+      "roleDefinitionName": "Owner",
+      "scope": "/providers/Microsoft.Management/managementGroups/mg-staff"
+    },
+    {
+      "id": "/providers/Microsoft.Management/managementGroups/mg-staff/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000010",
+      "principalName": "id-staff",
+      "principalType": "ServicePrincipal",
+      "roleDefinitionName": "Contributor",
+      "scope": "/providers/Microsoft.Management/managementGroups/mg-staff"
+    },
+    {
+      "id": "/providers/Microsoft.Management/managementGroups/mg-students/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000004",
+      "principalName": "id-auditor",
+      "principalType": "ServicePrincipal",
       "roleDefinitionName": "Security Reader",
       "scope": "/providers/Microsoft.Management/managementGroups/mg-students"
     },
     {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000004",
-      "principalName": "student-dev",
+      "id": "/providers/Microsoft.Management/managementGroups/mg-students/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000007",
+      "principalName": "1NH24CS025",
+      "principalType": "User",
+      "roleDefinitionName": "Owner",
+      "scope": "/providers/Microsoft.Management/managementGroups/mg-students"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000006",
+      "principalName": "guest user",
       "principalType": "User",
       "roleDefinitionName": "Contributor",
-      "scope": "/subscriptions/00000000-0000-0000-0000-000000000002"
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000012"
     },
     {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-web/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000005",
-      "principalName": "web-team",
-      "principalType": "Group",
-      "roleDefinitionName": "Website Contributor",
-      "scope": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-web"
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000009",
+      "principalName": "1NH24CS025",
+      "principalType": "User",
+      "roleDefinitionName": "Owner",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000012"
     },
     {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-web/providers/Microsoft.Storage/storageAccounts/stwebdemo01/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000006",
-      "principalName": "report-app",
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-data/providers/Microsoft.Storage/storageAccounts/scope24cs025/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000005",
+      "principalName": "id-backend",
       "principalType": "ServicePrincipal",
       "roleDefinitionName": "Storage Blob Data Reader",
-      "scope": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-web/providers/Microsoft.Storage/storageAccounts/stwebdemo01"
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-data/providers/Microsoft.Storage/storageAccounts/scope24cs025"
     },
     {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-data/providers/Microsoft.KeyVault/vaults/kv-data-demo01/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000007",
-      "principalName": "backend-app",
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-web/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000001",
+      "principalName": "id-webteam",
       "principalType": "ServicePrincipal",
-      "roleDefinitionName": "Key Vault Secrets User",
-      "scope": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-data/providers/Microsoft.KeyVault/vaults/kv-data-demo01"
-    },
-    {
-      "id": "/providers/Microsoft.Management/managementGroups/mg-staff/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000008",
-      "principalName": "staff-group",
-      "principalType": "Group",
-      "roleDefinitionName": "Reader",
-      "scope": "/providers/Microsoft.Management/managementGroups/mg-staff"
+      "roleDefinitionName": "Website Contributor",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000012/resourceGroups/rg-web"
     }
   ]
 }
