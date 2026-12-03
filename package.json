@@ -5,7 +5,7 @@
   "description": "Tree view of how Azure RBAC roles inherit from management group down to resource.",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "validate": "node -e \"JSON.parse(require('fs').readFileSync('site/data/snapshot.json','utf8')); console.log('snapshot.json is valid JSON')\"",
     "start": "npx --yes serve site -l 4280"
   }

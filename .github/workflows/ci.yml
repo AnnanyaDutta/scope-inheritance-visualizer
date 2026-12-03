@@ -19,4 +19,4 @@ jobs:
       - name: Validate snapshot data
         run: node -e "JSON.parse(require('fs').readFileSync('site/data/snapshot.json','utf8')); console.log('snapshot.json OK')"
       - name: Unit tests (inheritance logic)
-        run: node --test tests/
+        run: node --test tests/*.test.mjs
